@@ -1,13 +1,9 @@
 import Foundation
+import CoreData
 
-struct ClipboardItem: Identifiable, Hashable, Codable {
-    let id: UUID
-    let content: String
-    let timestamp: Date
-    
-    init(id: UUID = UUID(), content: String, timestamp: Date = Date()) {
-        self.id = id
-        self.content = content
-        self.timestamp = timestamp
-    }
+@objc(ClipboardItemEntity)
+public class ClipboardItemEntity: NSManagedObject, Identifiable {
+    @NSManaged public var id: UUID
+    @NSManaged public var content: String
+    @NSManaged public var timestamp: Date
 }

@@ -6,7 +6,20 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		F0A047352FA7B684008C9168 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F0A047342FA7B684008C9168 /* WidgetKit.framework */; };
+		F0A047372FA7B684008C9168 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F0A047362FA7B684008C9168 /* SwiftUI.framework */; };
+		F0A047422FA7B685008C9168 /* CopyBoardWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F0A047322FA7B684008C9168 /* CopyBoardWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
+		F0A047402FA7B685008C9168 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F0CB4C1D2FA623BD00820875 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F0A047312FA7B684008C9168;
+			remoteInfo = CopyBoardWidgetExtension;
+		};
 		F0CB4C342FA623BE00820875 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = F0CB4C1D2FA623BD00820875 /* Project object */;
@@ -23,15 +36,63 @@
 		};
 /* End PBXContainerItemProxy section */
 
+/* Begin PBXCopyFilesBuildPhase section */
+		F0A047472FA7B685008C9168 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				F0A047422FA7B685008C9168 /* CopyBoardWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		F0A047322FA7B684008C9168 /* CopyBoardWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = CopyBoardWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		F0A047342FA7B684008C9168 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		F0A047362FA7B684008C9168 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		F0A047492FA7B78D008C9168 /* CopyBoard.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = CopyBoard.entitlements; sourceTree = "<group>"; };
+		F0A0474D2FA7BC94008C9168 /* CopyBoardWidgetExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = CopyBoardWidgetExtension.entitlements; sourceTree = "<group>"; };
 		F0CB4C252FA623BD00820875 /* CopyBoard.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CopyBoard.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F0CB4C332FA623BE00820875 /* CopyBoardTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CopyBoardTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		F0CB4C3D2FA623BE00820875 /* CopyBoardUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CopyBoardUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		F0A047432FA7B685008C9168 /* Exceptions for "CopyBoardWidget" folder in "CopyBoardWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = F0A047312FA7B684008C9168 /* CopyBoardWidgetExtension */;
+		};
+		F0A0474B2FA7B80D008C9168 /* Exceptions for "CopyBoard" folder in "CopyBoardWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				ClipboardItem.swift,
+				PersistenceController.swift,
+			);
+			target = F0A047312FA7B684008C9168 /* CopyBoardWidgetExtension */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		F0A047382FA7B684008C9168 /* CopyBoardWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				F0A047432FA7B685008C9168 /* Exceptions for "CopyBoardWidget" folder in "CopyBoardWidgetExtension" target */,
+			);
+			path = CopyBoardWidget;
+			sourceTree = "<group>";
+		};
 		F0CB4C272FA623BD00820875 /* CopyBoard */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				F0A0474B2FA7B80D008C9168 /* Exceptions for "CopyBoard" folder in "CopyBoardWidgetExtension" target */,
+			);
 			path = CopyBoard;
 			sourceTree = "<group>";
 		};
@@ -48,6 +109,15 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		F0A0472F2FA7B684008C9168 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F0A047372FA7B684008C9168 /* SwiftUI.framework in Frameworks */,
+				F0A047352FA7B684008C9168 /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		F0CB4C222FA623BD00820875 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -72,12 +142,25 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		F0A047332FA7B684008C9168 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				F0A047342FA7B684008C9168 /* WidgetKit.framework */,
+				F0A047362FA7B684008C9168 /* SwiftUI.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		F0CB4C1C2FA623BD00820875 = {
 			isa = PBXGroup;
 			children = (
+				F0A0474D2FA7BC94008C9168 /* CopyBoardWidgetExtension.entitlements */,
+				F0A047492FA7B78D008C9168 /* CopyBoard.entitlements */,
 				F0CB4C272FA623BD00820875 /* CopyBoard */,
 				F0CB4C362FA623BE00820875 /* CopyBoardTests */,
 				F0CB4C402FA623BE00820875 /* CopyBoardUITests */,
+				F0A047382FA7B684008C9168 /* CopyBoardWidget */,
+				F0A047332FA7B684008C9168 /* Frameworks */,
 				F0CB4C262FA623BD00820875 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -88,6 +171,7 @@
 				F0CB4C252FA623BD00820875 /* CopyBoard.app */,
 				F0CB4C332FA623BE00820875 /* CopyBoardTests.xctest */,
 				F0CB4C3D2FA623BE00820875 /* CopyBoardUITests.xctest */,
+				F0A047322FA7B684008C9168 /* CopyBoardWidgetExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -95,6 +179,28 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		F0A047312FA7B684008C9168 /* CopyBoardWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F0A047442FA7B685008C9168 /* Build configuration list for PBXNativeTarget "CopyBoardWidgetExtension" */;
+			buildPhases = (
+				F0A0472E2FA7B684008C9168 /* Sources */,
+				F0A0472F2FA7B684008C9168 /* Frameworks */,
+				F0A047302FA7B684008C9168 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				F0A047382FA7B684008C9168 /* CopyBoardWidget */,
+			);
+			name = CopyBoardWidgetExtension;
+			packageProductDependencies = (
+			);
+			productName = CopyBoardWidgetExtension;
+			productReference = F0A047322FA7B684008C9168 /* CopyBoardWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		F0CB4C242FA623BD00820875 /* CopyBoard */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = F0CB4C472FA623BE00820875 /* Build configuration list for PBXNativeTarget "CopyBoard" */;
@@ -102,10 +208,12 @@
 				F0CB4C212FA623BD00820875 /* Sources */,
 				F0CB4C222FA623BD00820875 /* Frameworks */,
 				F0CB4C232FA623BD00820875 /* Resources */,
+				F0A047472FA7B685008C9168 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				F0A047412FA7B685008C9168 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				F0CB4C272FA623BD00820875 /* CopyBoard */,
@@ -173,6 +281,9 @@
 				LastSwiftUpdateCheck = 1640;
 				LastUpgradeCheck = 1640;
 				TargetAttributes = {
+					F0A047312FA7B684008C9168 = {
+						CreatedOnToolsVersion = 16.4;
+					};
 					F0CB4C242FA623BD00820875 = {
 						CreatedOnToolsVersion = 16.4;
 						LastSwiftMigration = 1640;
@@ -204,11 +315,19 @@
 				F0CB4C242FA623BD00820875 /* CopyBoard */,
 				F0CB4C322FA623BE00820875 /* CopyBoardTests */,
 				F0CB4C3C2FA623BE00820875 /* CopyBoardUITests */,
+				F0A047312FA7B684008C9168 /* CopyBoardWidgetExtension */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		F0A047302FA7B684008C9168 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		F0CB4C232FA623BD00820875 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -233,6 +352,13 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		F0A0472E2FA7B684008C9168 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		F0CB4C212FA623BD00820875 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -257,6 +383,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		F0A047412FA7B685008C9168 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F0A047312FA7B684008C9168 /* CopyBoardWidgetExtension */;
+			targetProxy = F0A047402FA7B685008C9168 /* PBXContainerItemProxy */;
+		};
 		F0CB4C352FA623BE00820875 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = F0CB4C242FA623BD00820875 /* CopyBoard */;
@@ -270,6 +401,67 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		F0A047452FA7B685008C9168 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = CopyBoardWidgetExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = WCCYXJ5QNZ;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = CopyBoardWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = CopyBoardWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.annonimous.CopyBoard.CopyBoardWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		F0A047462FA7B685008C9168 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = CopyBoardWidgetExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = WCCYXJ5QNZ;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = CopyBoardWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = CopyBoardWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.annonimous.CopyBoard.CopyBoardWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 		F0CB4C452FA623BE00820875 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -392,7 +584,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_MODULES = YES;
-				CODE_SIGN_ENTITLEMENTS = "";
+				CODE_SIGN_ENTITLEMENTS = CopyBoard/CopyBoard.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = WCCYXJ5QNZ;
@@ -434,7 +626,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_MODULES = YES;
-				CODE_SIGN_ENTITLEMENTS = "";
+				CODE_SIGN_ENTITLEMENTS = CopyBoard/CopyBoard.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = WCCYXJ5QNZ;
@@ -562,6 +754,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		F0A047442FA7B685008C9168 /* Build configuration list for PBXNativeTarget "CopyBoardWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F0A047452FA7B685008C9168 /* Debug */,
+				F0A047462FA7B685008C9168 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		F0CB4C202FA623BD00820875 /* Build configuration list for PBXProject "CopyBoard" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
