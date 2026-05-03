@@ -11,10 +11,11 @@ struct ContentView: View {
     
     @State private var searchText = ""
     @State private var selectedItem: ClipboardItemEntity?
+    @State private var showSettings = false
     @Environment(\.openURL) private var openURL
     
     var filteredItems: [ClipboardItemEntity] {
-        let validItems = items.filter { !$0.isDeleted && !$0.isFault }
+        let validItems = items.filter { !$0.isDeleted && $0.managedObjectContext != nil }
         if searchText.isEmpty {
             return validItems
         } else {
@@ -23,7 +24,7 @@ struct ContentView: View {
     }
     
     var body: some View {
-        NavigationView {
+        NavigationStack {
             ZStack(alignment: .bottomTrailing) {
                 mainListLayer
                 
@@ -31,6 +32,17 @@ struct ContentView: View {
             }
             .navigationTitle("Geçmiş")
             .searchable(text: $searchText, prompt: "İçerik ara...")
+            .toolbar {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button(action: { showSettings = true }) {
+                        Image(systemName: "gearshape.fill")
+                            .foregroundColor(.orange)
+                    }
+                }
+            }
+            .sheet(isPresented: $showSettings) {
+                SettingsView()
+            }
             .sheet(isPresented: Binding(
                 get: { selectedItem != nil },
                 set: { if !$0 { selectedItem = nil } }
@@ -52,7 +64,7 @@ struct ContentView: View {
                     ForEach(filteredItems, id: \.objectID) { item in
                         ClipboardRow(item: item)
                             .onTapGesture {
-                                let content = item.content.trimmingCharacters(in: .whitespacesAndNewlines)
+                                let content = item.safeContent.trimmingCharacters(in: .whitespacesAndNewlines)
                                 if (content.lowercased().hasPrefix("http://") || content.lowercased().hasPrefix("https://")), let url = URL(string: content) {
                                     openURL(url)
                                 } else {
@@ -115,8 +127,8 @@ struct ClipboardRow: View {
     @State private var isCopied = false
     
     private var itemURL: URL? {
-        guard !item.isDeleted, !item.isFault else { return nil }
-        let content = item.content.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !item.isDeleted, item.managedObjectContext != nil else { return nil }
+        let content = item.safeContent.trimmingCharacters(in: .whitespacesAndNewlines)
         if content.lowercased().hasPrefix("http://") || content.lowercased().hasPrefix("https://") {
             return URL(string: content)
         }
@@ -125,21 +137,21 @@ struct ClipboardRow: View {
     
     var body: some View {
         Group {
-            if item.isDeleted || item.isFault {
+            if item.isDeleted || item.managedObjectContext == nil {
                 EmptyView()
             } else {
                 VStack(alignment: .leading, spacing: 8) {
                     if let url = itemURL {
                         LinkPreview(url: url)
                     } else {
-                        Text(item.content)
+                        Text(item.safeContent)
                             .lineLimit(3)
                             .font(.body)
                             .foregroundColor(.primary)
                     }
                     
                     HStack {
-                        Text(item.timestamp, style: .time)
+                        Text(item.safeTimestamp, style: .time)
                             .font(.caption)
                             .foregroundColor(.secondary)
                         
@@ -161,7 +173,7 @@ struct ClipboardRow: View {
                         }
                         .buttonStyle(BorderlessButtonStyle())
                         
-                        ShareLink(item: item.content) {
+                        ShareLink(item: item.safeContent) {
                             Image(systemName: "square.and.arrow.up")
                                 .foregroundColor(.orange)
                         }
@@ -176,7 +188,7 @@ struct ClipboardRow: View {
                         Label("Kopyala", systemImage: "doc.on.doc")
                     }
                     
-                    ShareLink(item: item.content) {
+                    ShareLink(item: item.safeContent) {
                         Label("Paylaş", systemImage: "square.and.arrow.up")
                     }
                     
@@ -199,15 +211,15 @@ struct ItemDetailView: View {
     
     var body: some View {
         Group {
-            if item.isDeleted || item.isFault {
+            if item.isDeleted || item.managedObjectContext == nil {
                 EmptyView()
             } else {
-                NavigationView {
+                NavigationStack {
                     VStack {
                         TextEditor(text: Binding(
-                            get: { item.isDeleted || item.isFault ? "" : item.content },
+                            get: { (item.isDeleted || item.managedObjectContext == nil) ? "" : item.safeContent },
                             set: { newValue in
-                                guard !item.isDeleted, !item.isFault else { return }
+                                guard !item.isDeleted, item.managedObjectContext != nil else { return }
                                 item.content = newValue
                                 try? viewContext.save()
                             }
@@ -242,7 +254,7 @@ struct ItemDetailView: View {
                         
                         Spacer()
                         
-                        ShareLink(item: item.content) {
+                        ShareLink(item: item.safeContent) {
                             VStack {
                                 Image(systemName: "square.and.arrow.up")
                                 Text("Paylaş").font(.caption)
